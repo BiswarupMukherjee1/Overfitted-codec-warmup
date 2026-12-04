@@ -1,0 +1,43 @@
+Images: ['kodim01', 'kodim03', 'kodim20', 'kodim23']; runs per image and configuration: 3
+
+         config  runs  warmup_itr  warmup_share_%  d_rd_cost_%  ci95_low_%  ci95_high_%  images_better  d_worst_run_%  run_to_run_std_%  d_psnr_dB  d_rate_%  warmup_time_s  encode_time_s
+no_warmup_1cand    12         100             2.5         0.91        0.24         1.55            0.0           1.33              1.19      -0.04      0.79           3.83         129.46
+          3cand    12         500            12.5         0.08       -0.47         0.61            2.0           0.34              0.77       0.01      0.28          17.21         134.09
+  default_5cand    12         700            17.5         0.00        0.00         0.00            NaN           0.00              0.57       0.00      0.00          23.87         137.08
+          8cand    12        1000            25.0         0.58        0.16         1.03            0.0           0.78              0.65      -0.01      0.78          33.92         141.38
+
+Change in rate-distortion cost vs default, per image (%):
+config   no_warmup_1cand  3cand  default_5cand  8cand
+image                                                
+kodim01             0.08   0.02            0.0   0.18
+kodim03             0.92  -0.36            0.0   0.81
+kodim20             0.45  -0.12            0.0   0.74
+kodim23             2.20   0.78            0.0   0.59
+
+Relative loss spread between candidates, default warm-up:
+        spread_p0               spread_p1              
+             mean    min    max      mean    min    max
+image                                                  
+kodim01     0.036  0.016  0.053     0.009  0.002  0.021
+kodim03     0.240  0.196  0.288     0.012  0.002  0.019
+kodim20     0.592  0.250  1.042     0.046  0.023  0.070
+kodim23     0.244  0.137  0.381     0.055  0.020  0.073
+
+Per image: phase-1 spread (default) and gain of default over no warm-up (%):
+         spread_p0  gain_%
+image                     
+kodim01      0.036   0.075
+kodim03      0.240   0.924
+kodim20      0.592   0.447
+kodim23      0.244   2.196
+Spearman correlation over 4 images: 0.40
+
+Exploratory configurations (single seed, vs default with the same seed, %):
+image         kodim01  kodim03
+config                        
+1phase_5cand    -0.21    -0.04
+adaptive         0.23    -0.75
+long_wu_iter     0.18    -0.92
+adaptive phase-2 skips: 0
+
+Wrote results/ and figures/

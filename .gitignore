@@ -1,0 +1,4 @@
+runs/
+kodak/
+__pycache__/
+*.pyc

@@ -1,0 +1,5 @@
+image,no_warmup_1cand,3cand,default_5cand,8cand
+kodim01,0.075,0.025,0.0,0.183
+kodim03,0.924,-0.356,0.0,0.814
+kodim20,0.447,-0.116,0.0,0.74
+kodim23,2.196,0.781,0.0,0.588
